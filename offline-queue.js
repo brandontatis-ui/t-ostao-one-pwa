@@ -1,0 +1,11 @@
+/* TOSTAO ONE · Cola local de borradores. No transmite datos ni ejecuta aprobaciones. */
+(function(root){
+'use strict';
+const DB='tostao-one-offline',STORE='pending',ALLOWED=new Set(['CAJA_BORRADOR','MANTENIMIENTO_BORRADOR','INVENTARIO_BORRADOR','CEDI_BORRADOR','CALIDAD_PLAN_BORRADOR','PLAGAS_BORRADOR']);
+function openDb(){return new Promise((resolve,reject)=>{const r=indexedDB.open(DB,1);r.onupgradeneeded=()=>{const d=r.result;if(!d.objectStoreNames.contains(STORE)){const s=d.createObjectStore(STORE,{keyPath:'id'});s.createIndex('status','status');s.createIndex('createdAt','createdAt');}};r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);});}
+function req(r){return new Promise((resolve,reject)=>{r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);});}
+async function enqueue(type,payload,metadata){const t=String(type||'').toUpperCase();if(!ALLOWED.has(t))throw Error('Este trámite no está habilitado para borradores offline.');if(!payload||typeof payload!=='object'||Array.isArray(payload))throw Error('Datos inválidos.');const item={id:crypto.randomUUID?crypto.randomUUID():'local-'+Date.now()+'-'+Math.random().toString(16).slice(2),type:t,payload:JSON.parse(JSON.stringify(payload)),metadata:metadata||{},status:'PENDING',createdAt:new Date().toISOString()};const d=await openDb();try{const tx=d.transaction(STORE,'readwrite');tx.objectStore(STORE).add(item);await new Promise((a,b)=>{tx.oncomplete=a;tx.onerror=()=>b(tx.error);});return item;}finally{d.close();}}
+async function listPending(){const d=await openDb();try{const tx=d.transaction(STORE,'readonly');const rows=await req(tx.objectStore(STORE).index('status').getAll('PENDING'));return rows.sort((a,b)=>a.createdAt.localeCompare(b.createdAt));}finally{d.close();}}
+async function counts(){const d=await openDb();try{const rows=await req(d.transaction(STORE,'readonly').objectStore(STORE).getAll());return rows.reduce((o,x)=>(o[x.status]=(o[x.status]||0)+1,o),{});}finally{d.close();}}
+root.TostaoOfflineQueue=Object.freeze({enqueue,listPending,counts});
+})(window);
