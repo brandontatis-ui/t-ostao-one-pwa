@@ -1,16 +1,32 @@
 # TOSTAO ONE · PWA
 
-PWA instalable que muestra el acceso oficial a la aplicación regional alojada en Google Apps Script.
+Interfaz web instalable del Centro de Control Regional TOSTAO ONE.
 
 ## Publicación
-Este repositorio usa GitHub Actions para publicar GitHub Pages automáticamente al hacer push a `main`.
+
+GitHub Actions publica GitHub Pages automáticamente desde la rama `main`.
 
 ## Instalación
+
 - Android/Chrome: abrir la página y usar «Instalar aplicación» o «Añadir a pantalla de inicio».
 - Escritorio/Chrome o Edge: usar el icono Instalar de la barra de direcciones o el menú del navegador.
 - iPhone/iPad: Safari → Compartir → Añadir a pantalla de inicio.
 
-## Alcance y seguridad
-La PWA requiere internet. El service worker guarda únicamente los archivos estáticos de esta pantalla; nunca almacena datos de la aplicación.
-El botón abre TOSTAO ONE en una pestaña/ventana de Google Apps Script. No se ha habilitado el enmarcado externo ni se han cambiado permisos de Apps Script.
-La interfaz actual de Apps Script usa `google.script.run`; por ello esta capa no intenta incrustarla en un iframe, lo que podría romper autenticación corporativa o ampliar riesgos de clickjacking.
+## Funciones disponibles
+
+- Interfaz propia de acceso regional, independiente de la pantalla de Apps Script.
+- Detección visual de conexión y desconexión.
+- Caché de los recursos de la PWA mediante service worker para volver a abrir la interfaz sin conexión, después de haberla cargado al menos una vez.
+- Borradores locales en IndexedDB para Caja, Mantenimiento, Inventarios, CEDI, Calidad y Control de Plagas.
+- Consulta de borradores pendientes y exportación de un respaldo JSON desde el dispositivo.
+- Los botones de acceso abren la aplicación oficial de Apps Script en una pestaña aparte.
+
+## Límites y seguridad
+
+Los borradores se guardan únicamente en el dispositivo. **No se sincronizan con Google Sheets** ni se consideran registros oficiales. La exportación JSON es solo un respaldo local.
+
+Los módulos oficiales, datos en vivo, autenticación, aprobaciones, firmas, permisos y envíos requieren conexión y continúan en la aplicación de Apps Script. La interfaz no confía en roles, CECO ni identidad enviados por el navegador.
+
+La sincronización segura requiere un endpoint backend que preserve y valide la sesión corporativa de Google Workspace, derive la identidad en el servidor, compruebe permisos y procese operaciones idempotentes. Esa integración todavía no está implementada.
+
+No se ha habilitado el enmarcado externo ni se han cambiado permisos, despliegues o configuración de seguridad de Apps Script.
