@@ -1,9 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-<rect width="512" height="512" rx="112" fill="#fff"/>
-<circle cx="256" cy="256" r="224" fill="#171717"/>
-<circle cx="256" cy="256" r="164" fill="#fff"/>
-<g clip-path="url(#c)" fill="none" stroke="#ffc400" stroke-width="42" stroke-linecap="butt">
-<path d="M-20 430 L340 70"/><path d="M75 525 L435 165"/><path d="M170 620 L530 260"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="TOSTAO">
+<rect width="512" height="512" fill="#fff"/>
+<circle cx="256" cy="256" r="224" fill="#222222"/>
+<circle cx="256" cy="256" r="148" fill="#fff"/>
+<defs><clipPath id="ring"><circle cx="256" cy="256" r="224"/></clipPath></defs>
+<g clip-path="url(#ring)" fill="none" stroke="#ffbd00" stroke-width="25" stroke-linecap="butt">
+<path d="M-18 430 L340 72"/>
+<path d="M78 526 L436 168"/>
+<path d="M174 622 L532 264"/>
 </g>
-<defs><clipPath id="c"><circle cx="256" cy="256" r="224"/></clipPath></defs>
 </svg>
