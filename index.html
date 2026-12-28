@@ -18,18 +18,11 @@
 <main class="card">
 <img src="./assets/icon.svg?v=7" alt="TOSTAO ONE">
 <h1>TOSTAO ONE</h1>
-<p>Abriendo el Centro de Control Regional.<br>La operación requiere conexión a internet y validación de Google Workspace.</p>
+<p>Centro de Control Regional.<br>Para ingresar necesitas conexión a internet y tu cuenta corporativa de Google Workspace.</p>
 <a id="openApp" href="https://script.google.com/a/macros/bbi.com.co/s/AKfycbxiSIF4F2fNOe67lgbtHLIP-aPzHge7C3pOfBDca0DJoFWXW3Xr0Uxi8VTVmXvQ7Y27/exec">Entrar a TOSTAO ONE</a>
-<div class="status" id="status">Conectando con la aplicación oficial…</div>
+<div class="status">Instala TOSTAO ONE desde el menú de Chrome. Después, usa el botón para entrar.</div>
 </main>
 <script>
-(function(){
- const target='https://script.google.com/a/macros/bbi.com.co/s/AKfycbxiSIF4F2fNOe67lgbtHLIP-aPzHge7C3pOfBDca0DJoFWXW3Xr0Uxi8VTVmXvQ7Y27/exec';
- const status=document.getElementById('status');
- if(!navigator.onLine){status.textContent='Sin conexión. Conéctate a internet para ingresar.';return;}
- // La app oficial corre en Apps Script para conservar google.script.run y Google Workspace.
- window.location.replace(target);
-})();
 if('serviceWorker' in navigator){
  addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=12').catch(()=>{}));
 }
