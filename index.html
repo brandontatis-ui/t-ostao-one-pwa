@@ -1,48 +1,38 @@
 <!doctype html>
-<html lang="es-CO"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="application-name" content="TOSTAO ONE"><meta name="theme-color" content="#171717">
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="application-name" content="TOSTAO ONE">
+<meta name="theme-color" content="#171717">
 <meta name="description" content="Centro de Control Regional TOSTAO">
-<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./assets/favicon.svg?v=7" type="image/svg+xml"><link rel="apple-touch-icon" href="./assets/apple-touch-icon.svg?v=7">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./assets/favicon.svg?v=7" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./assets/apple-touch-icon.svg?v=7">
 <title>TOSTAO ONE | Centro de Control Regional</title>
 <style>
-:root{--bg:#101010;--panel:#1b1b1b;--line:#303030;--yellow:#ffc400;--muted:#b7b7b7}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#fff;font:15px Arial, sans-serif}
-header{height:66px;padding:0 22px;display:flex;align-items:center;gap:13px;border-bottom:1px solid #333;background:#151515;position:sticky;top:0;z-index:3}
-header img{width:42px;height:42px;object-fit:contain;background:#fff;border-radius:10px;padding:0}header b{letter-spacing:1.5px;font-size:18px}header small{display:block;color:var(--muted);font-size:11px;letter-spacing:0;margin-top:3px}
-.status{margin-left:auto;color:#ddd;font-size:12px}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#24bd70;margin-right:7px}
-main{max-width:1180px;margin:auto;padding:28px 20px 50px}.hero{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-bottom:24px}.eyebrow{color:var(--yellow);font-weight:bold;letter-spacing:2px;font-size:11px}.hero h1{font-size:clamp(26px,4vw,38px);margin:8px 0}.hero p{color:var(--muted);margin:0}.actions{display:flex;gap:10px;flex-wrap:wrap}
-button,.btn{border:0;border-radius:9px;padding:13px 17px;font-weight:bold;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}.primary{background:var(--yellow);color:#171717}.secondary{background:#292929;color:white;border:1px solid #454545}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.tile{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;min-height:145px;display:flex;flex-direction:column;justify-content:space-between}.tile h3{margin:0 0 7px;font-size:16px}.tile p{color:var(--muted);font-size:13px;line-height:1.45;margin:0}.tile button{align-self:flex-start;margin-top:18px}.section{margin:30px 0 13px;font-size:15px}.offline{border:1px solid #574800;background:#211d0c;padding:15px;border-radius:12px;margin:20px 0;color:#f5e7ae;line-height:1.5}.offline strong{color:var(--yellow)}.drafts{margin-top:22px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}.drafts h2{font-size:17px;margin:0 0 8px}.drafts p{color:var(--muted);font-size:13px}.draftrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}select,input,textarea{background:#111;color:#fff;border:1px solid #444;border-radius:8px;padding:11px;font:inherit}textarea{width:100%;min-height:85px;margin-top:10px;resize:vertical}.count{color:var(--yellow);font-weight:bold}.foot{color:#777;text-align:center;font-size:11px;margin-top:28px}
-</style></head><body>
-<header><img src="./assets/icon.svg?v=7" alt="TOSTAO"><div><b>TOSTAO ONE</b><small>CENTRO DE CONTROL REGIONAL</small></div><div class="status" id="net"><span class="dot"></span>Conectado</div></header>
-<main>
-<section class="hero"><div><div class="eyebrow">CENTRO REGIONAL · 13 TIENDAS</div><h1>Tu operación, en un solo lugar.</h1><p>Accesos regionales, herramientas y borradores de trabajo.</p></div><div class="actions"><button class="primary" id="openApp">ABRIR APLICACIÓN COMPLETA</button></div></section>
-<div class="offline" id="offlineInfo"><strong>Modo de trabajo:</strong> esta interfaz y los borradores locales están disponibles sin internet. Los módulos oficiales, consultas de datos y aprobaciones requieren conexión y validación de Google Workspace. Los borradores no son registros oficiales hasta su sincronización confirmada.</div>
-<h2 class="section">Accesos de trabajo</h2><section class="grid">
-<article class="tile"><div><h3>Panel regional</h3><p>Indicadores, seguimiento y control de las tiendas.</p></div><button class="secondary launch">Abrir módulo</button></article>
-<article class="tile"><div><h3>Control de caja</h3><p>Cuadre de turnos AM y PM.</p></div><button class="secondary launch">Abrir módulo</button></article>
-<article class="tile"><div><h3>Mantenimiento</h3><p>Novedades, casos y compromisos de cierre.</p></div><button class="secondary launch">Abrir módulo</button></article>
-<article class="tile"><div><h3>Inventarios y abastecimiento</h3><p>Consultas, movimientos y reportes.</p></div><button class="secondary launch">Abrir módulo</button></article>
-<article class="tile"><div><h3>Calidad</h3><p>Auditorías y seguimiento de calidad.</p></div><button class="secondary launch">Abrir módulo</button></article>
-<article class="tile"><div><h3>Control de plagas</h3><p>Casos, novedades y seguimiento.</p></div><button class="secondary launch">Abrir módulo</button></article>
-<article class="tile"><div><h3>Talento Humano</h3><p>Solicitudes y procesos protegidos.</p></div><button class="secondary launch">Abrir módulo</button></article>
-<article class="tile"><div><h3>Indicadores</h3><p>Tableros de gestión y resultados.</p></div><button class="secondary launch">Abrir módulo</button></article>
-</section>
-<section class="drafts"><h2>Borradores sin conexión <span class="count" id="pendingCount">0 pendientes</span></h2><p>Guarda una nota de trabajo local. No envía correos, no aprueba trámites y no modifica registros oficiales.</p>
-<div class="draftrow"><select id="draftType"><option value="CAJA_BORRADOR">Caja</option><option value="MANTENIMIENTO_BORRADOR">Mantenimiento</option><option value="INVENTARIO_BORRADOR">Inventarios</option><option value="CEDI_BORRADOR">CEDI</option><option value="CALIDAD_PLAN_BORRADOR">Calidad</option><option value="PLAGAS_BORRADOR">Control de plagas</option></select><input id="draftCeco" placeholder="CECO / tienda (opcional)"></div>
-<textarea id="draftText" placeholder="Escribe la información que necesitas conservar en este dispositivo..."></textarea>
-<div class="draftrow"><button class="primary" id="saveDraft">GUARDAR BORRADOR EN ESTE DISPOSITIVO</button><button class="secondary" id="viewDrafts">VER BORRADORES</button><button class="secondary" id="exportDrafts">EXPORTAR RESPALDO</button></div><pre id="draftOutput" style="white-space:pre-wrap;color:#ccc;font-size:12px"></pre></section>
-<div class="foot">TOSTAO ONE · El acceso a módulos oficiales conserva la autenticación y permisos actuales de Google Workspace.</div>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:#171717;color:#fff;font:15px Arial,sans-serif;text-align:center;padding:24px}.card{max-width:520px;width:100%;padding:36px 28px;border:1px solid #393939;border-radius:16px;background:#222}img{width:76px;height:76px;object-fit:contain;background:#fff;border-radius:16px;padding:5px}h1{font-size:23px;letter-spacing:1.5px;margin:18px 0 8px}p{color:#c7c7c7;line-height:1.6;margin:0 0 20px}.status{font-size:12px;color:#f5d000;margin-top:16px}a{display:inline-block;background:#f5d000;color:#171717;text-decoration:none;font-weight:bold;padding:13px 20px;border-radius:8px}
+</style>
+</head>
+<body>
+<main class="card">
+<img src="./assets/icon.svg?v=7" alt="TOSTAO ONE">
+<h1>TOSTAO ONE</h1>
+<p>Abriendo el Centro de Control Regional.<br>La operación requiere conexión a internet y validación de Google Workspace.</p>
+<a id="openApp" href="https://script.google.com/a/macros/bbi.com.co/s/AKfycbxiSIF4F2fNOe67lgbtHLIP-aPzHge7C3pOfBDca0DJoFWXW3Xr0Uxi8VTVmXvQ7Y27/exec">Entrar a TOSTAO ONE</a>
+<div class="status" id="status">Conectando con la aplicación oficial…</div>
 </main>
-<script src="./offline-queue.js?v=1"></script><script>
-const APP_URL="https://script.google.com/a/macros/bbi.com.co/s/AKfycbxiSIF4F2fNOe67lgbtHLIP-aPzHge7C3pOfBDca0DJoFWXW3Xr0Uxi8VTVmXvQ7Y27/exec";
-function openApp(){window.open(APP_URL,'_blank','noopener');}
-document.getElementById('openApp').onclick=openApp;document.querySelectorAll('.launch').forEach(b=>b.onclick=openApp);
-function net(){const on=navigator.onLine;document.getElementById('net').innerHTML='<span class="dot" style="background:'+(on?'#24bd70':'#e6a700')+'"></span>'+(on?'Conectado':'Sin conexión');}
-addEventListener('online',net);addEventListener('offline',net);net();
-async function refreshCount(){try{const c=await TostaoOfflineQueue.counts();document.getElementById('pendingCount').textContent=(c.PENDING||0)+' pendientes';}catch(e){document.getElementById('pendingCount').textContent='No disponible';}}
-document.getElementById('saveDraft').onclick=async()=>{const txt=document.getElementById('draftText').value.trim();if(!txt){alert('Escribe primero la información del borrador.');return;}try{const r=await TostaoOfflineQueue.enqueue(document.getElementById('draftType').value,{ceco:document.getElementById('draftCeco').value.trim(),nota:txt},{source:'PWA_HOME',schemaVersion:1});document.getElementById('draftText').value='';document.getElementById('draftOutput').textContent='Borrador guardado localmente: '+r.id+'\nAún no se ha enviado a Google Sheets.';await refreshCount();}catch(e){alert(e.message);}};
-document.getElementById('viewDrafts').onclick=async()=>{try{const rows=await TostaoOfflineQueue.listPending();document.getElementById('draftOutput').textContent=rows.length?rows.map(x=>x.createdAt+' | '+x.type+' | '+(x.payload.ceco||'Sin CECO')+'\n'+x.payload.nota).join('\n\n'):'No hay borradores pendientes.';}catch(e){alert(e.message);}};
-document.getElementById('exportDrafts').onclick=async()=>{try{const rows=await TostaoOfflineQueue.listPending();if(!rows.length){alert('No hay borradores pendientes para exportar.');return;}const blob=new Blob([JSON.stringify({app:'TOSTAO ONE',exportedAt:new Date().toISOString(),notice:'Respaldo local. No equivale a sincronización oficial.',items:rows},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='TOSTAO_ONE_borradores_'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(url);}catch(e){alert('No fue posible exportar los borradores: '+e.message);}};
-if('serviceWorker'in navigator){addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}refreshCount();
-</script></body></html>
+<script>
+(function(){
+ const target='https://script.google.com/a/macros/bbi.com.co/s/AKfycbxiSIF4F2fNOe67lgbtHLIP-aPzHge7C3pOfBDca0DJoFWXW3Xr0Uxi8VTVmXvQ7Y27/exec';
+ const status=document.getElementById('status');
+ if(!navigator.onLine){status.textContent='Sin conexión. Conéctate a internet para ingresar.';return;}
+ // La app oficial corre en Apps Script para conservar google.script.run y Google Workspace.
+ window.location.replace(target);
+})();
+if('serviceWorker' in navigator){
+ addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=12').catch(()=>{}));
+}
+</script>
+</body>
+</html>
